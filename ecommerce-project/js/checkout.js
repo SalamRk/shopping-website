@@ -67,6 +67,20 @@ async function placeOrder(name, address, phone) {
         return;
     }
 
+    // Get customer ID from customer table
+
+const { data: customer, error: customerError } =
+    await supabaseClient
+        .from("customer")
+        .select("customer_id")
+        .eq("email", user.email)
+        .single();
+
+if (customerError || !customer) {
+    alert("Customer record not found.");
+    return;
+}
+
 
     // Get cart from localStorage
 
@@ -96,10 +110,10 @@ async function placeOrder(name, address, phone) {
     const { data: order, error } = await supabaseClient
         .from("orderr")
         .insert([{
-            customer_id: user.id,
-            total: subtotal,
-            status: "Paid"
-        }])
+    customer_id: customer.customer_id,
+    total: subtotal,
+    status: "Paid"
+    }])
         .select()
         .single();
 
