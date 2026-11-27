@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Checkout - ShopNow</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>ShopNow Checkout</h1>
+    </header>
+
+    <main>
+
+        <h2>Shipping Information</h2>
+
+        <form id="checkout-form">
+
+            <p><label>Full Name:</label>
+            <input
+                type="text"
+                id="name"
+                required
+            ></p>
+
+            <p><label>Address:</label>
+            <input
+                type="text"
+                id="address"
+                required
+            ></p>
+
+            <p><label>Phone Number:</label>
+            <input
+                type="tel"
+                id="phone"
+                required
+            ></p>
+
+            <p><button type="submit">
+                Place Order
+            </button></p>
+
+        </form>
+
+    </main>
+
+    <!-- Supabase Library -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- Supabase Configuration -->
+    <script src="js/supabase.js"></script>
+
+    <!-- Checkout JavaScript -->
+    <script src="js/checkout.js"></script>
+
+</body>
+</html>
